@@ -258,23 +258,16 @@ the app (`nautilus -q`) to repaint.
 
 ```
 00-sith-star-wars-lightsaber-dark-background   <- default
-ahsoka-tano-2023                                (3840x1468, cropped to the centre)
-amandla-stenberg
 kylo-ren-star-wars-dark-background-lightsaber-cosplay
-kylo-ren-star-wars-the-rise-of-skywalker-black
 nostalgic-room
 sev-clone-troopers-star-wars-republic-commando
 star-wars-ahsoka-orrery                         (from the orrery art, see Unlock screen)
 star-wars-maul
-the-mandalorian-season-2-tv-series-2020
 ```
 
 The wallpapers come from [4kwallpapers.com](https://4kwallpapers.com/)
-(names as published there), where the credits are. Ahsoka Tano 2023 is
-published at 5650x2160; the copy here is scaled to 4K wide and re-encoded as
-WebP, 5.7 MB down to 0.2 MB. The Ahsoka Tano 2023 art is by Andre Zottolo
-and The Mandalorian season 2 edit by aggro, per the files' own metadata; the
-characters and the rest are Lucasfilm's. All rights stay with their owners.
+(names as published there), where the credits are. The characters are
+Lucasfilm's. All rights stay with their owners.
 
 Three wallpapers — Kylo Ren with the lightsaber (cosplay), the Sev clone
 trooper and Maul — carry a soft dark scrim across the top
