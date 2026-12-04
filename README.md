@@ -236,8 +236,8 @@ suffix; `hyprland.lua` is the one in omarchy-theme-extras.
 The bar has two modes, and the theme works with both: double-click the bar,
 or Omarchy Menu → Style → Bar → Transparency. With its background on, the
 bar is glass in the theme's tint. With it off, the bar draws no background
-and sits straight on the wallpaper; the three wallpapers where a blade sat
-under the icons carry a dark scrim for that (see [Backgrounds](#backgrounds)).
+and sits straight on the wallpaper; the Maul wallpaper, where a blade sat
+under the icons, carries a dark scrim for that (see [Backgrounds](#backgrounds)).
 
 Terminals get alpha on the cell background rather than whole-window opacity,
 so the text itself stays fully opaque. Each terminal config also asks for
@@ -258,9 +258,7 @@ the app (`nautilus -q`) to repaint.
 
 ```
 00-sith-star-wars-lightsaber-dark-background   <- default
-kylo-ren-star-wars-dark-background-lightsaber-cosplay
 nostalgic-room
-sev-clone-troopers-star-wars-republic-commando
 star-wars-ahsoka-orrery                         (from the orrery art, see Unlock screen)
 star-wars-maul
 ```
@@ -269,13 +267,12 @@ The wallpapers come from [4kwallpapers.com](https://4kwallpapers.com/)
 (names as published there), where the credits are. The characters are
 Lucasfilm's. All rights stay with their owners.
 
-Three wallpapers — Kylo Ren with the lightsaber (cosplay), the Sev clone
-trooper and Maul — carry a soft dark scrim across the top
+The Maul wallpaper carries a soft dark scrim across the top
 (black at 72% under the bar, fading out by 14% of the height); the rest are
 untouched. With the bar's own background off, Omarchy
 picks one text colour from the *average* of the strip under it, so a dark
-strip with a lightsaber in it got light text that vanished over the blade. On
-those three the scrim keeps every pixel under the bar at 6.6:1 or better
+strip with a lightsaber in it got light text that vanished over the blade. There
+the scrim keeps every pixel under the bar at 6.6:1 or better
 against the light bar text.
 
 Omarchy has no default-background key: on a first apply it takes the first
