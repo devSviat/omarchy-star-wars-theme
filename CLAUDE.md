@@ -8,7 +8,7 @@ and shell surfaces over a Hyprland blur. Local only; no remote.
 **The wallpapers are committed.** The repo is public, and the wallpapers are
 third-party Star Wars art: the user first published without them (history
 rewritten to purge images, a downloader script), then chose to ship them after
-all. `backgrounds/`, `unlock.png`, `preview-unlock.png`, `preview.png`,
+all. `backgrounds/`, `preview.png`,
 `preview-full.png` and `preview-glass.png` are in git; README credits the authors and says the MIT
 license does not cover them. Keep that credit and notice accurate when the
 set of wallpapers changes.
@@ -32,10 +32,13 @@ hyprglass) and `star-wars-glass` (**Star Wars Glass**, with hyprglass).
 thumbnail (it only reads `preview.png` at a theme's root). Absolute because
 `omarchy-theme-set` stages with `cp -r`, which copies links verbatim; never
 link `.git` in, or the theme is treated as repo-installed and loses its Lua.
-`unlock.png` is the one file copied rather than linked: since Omarchy 4.0.5
-`omarchy-plymouth-set` rejects a symlinked logo ("Logo file is a symlink, which
-is not accepted"). Rerun the script after regenerating it, or "Set unlock"
-picks up the stale copy.
+
+Because the staged theme is symlinks into this repo, anything Omarchy edits
+in place with `sed --follow-symlinks` lands in the repo. Today that is
+`omarchy-theme-set-glass`, and only with Appearance -> Windows -> Glassy on:
+it appends a block to `ghostty.conf` (the `.example` here) and, through the
+machine's `~/.config/gtk-4.0/gtk.css` link, to `gtk.css`. That toggle is off
+on this machine; if it is ever on, `git diff` shows the block — never commit it.
 
 Rules for keeping them in parallel:
 
@@ -59,13 +62,16 @@ Rules for keeping them in parallel:
 
 Thumbnails: `preview.png` (the gallery install, see below), `preview-full.png`
 (Star Wars) and `preview-glass.png` (Star Wars Glass) are real screenshots
-from `./tools/capture-previews.sh`: it applies each look for real and floats two windows (Files on the
-wallpapers, a theme file in Neovim — its status line names the theme
+from `./tools/capture-previews.sh`: it applies each look for real and floats two windows (Files,
+Omarchy's `folio`, on the wallpapers, a theme file in Neovim — its status line names the theme
 directory, so a shot taken under the wrong theme is visibly wrong) so the Sith
 wallpaper's blades cross their edges — where hyprglass visibly bends the
 light and plain blur does not. It needs an empty visible workspace
 (`PREVIEW_WORKSPACE`) with Files closed, and puts the original theme back. Commit before
 shooting: Neovim's git signs mark uncommitted lines in the right-hand window.
+Files' sidebar lists every folder in `$HOME`, so the script runs it in a
+stand-in home with only the usual folders. Still look at the shots before
+committing them: they are published.
 
 ## Two installs: the gallery clone and `tools/install-themes.sh`
 
@@ -124,18 +130,35 @@ speaks `ext-background-effect-v1`; with its default `blur=no` it tells
 Hyprland not to blur behind it, so the window is translucent but sharp and no
 Hyprland setting can override that. Found by an A/B run of two foot windows.
 
-## The bar's own transparent mode hides the theme's bar tint
+## The bar's three backgrounds
 
-`shell.bar.toml` sets the bar's glass tint, but Omarchy's bar has a separate
-transparent mode (`bar.transparent` in `~/.config/omarchy/shell.json`, toggled
-from Omarchy Menu -> Style -> Bar -> Transparency or `omarchy-bar transparent
-true|false`). With it on, the bar draws no background at all — only the
-darkest strip of the wallpaper shows, and no theme value reaches it. That is
-what made the bar read near-black next to the windows. On this machine it is
-set to `false`; the shell writes that key only on a manual toggle.
+`shell.bar.toml` sets the bar's glass tint, but since Omarchy 4.6 the bar has
+three backgrounds (`bar.background` in `~/.config/omarchy/shell.json`, set
+with `omarchy bar background opaque|glassy|none` or a double-click on the
+bar). Only `opaque` draws the tint as the theme sets it; `glassy` caps its
+alpha at 0.35, and `none` draws no background, so only the darkest strip of
+the wallpaper shows.
 
 When measuring the bar against a window, wait a few seconds after
 `omarchy theme set`: the theme transition briefly paints the bar black.
+
+## Glassy toggles and the theme's blur
+
+`default.hypr.toggles` loads after the theme. The Glassy bar and dock toggles
+call `default.hypr.glass`, which sets Omarchy's blur (4 x 2, 0.75, 0.35) over
+the theme's, and the dock turns its toggle on whenever it shows a shelf (the
+default). `hyprland.lua` (extras) sets `package.loaded["default.hypr.glass"]`
+to a no-op; `bootstrap.lua` clears `default.hypr.*` on every reload, so another
+theme gets the real one. Check after any Omarchy update that
+`hyprctl getoption decoration:blur:passes` still reads 3.
+
+## Boot splash: colours only, since Omarchy 4.6
+
+4.6 replaced Plymouth with `omarchy-splash` and SDDM with greetd. The splash and
+login screen draw Omarchy's own wordmark shaded from `accent`, over
+`background`, and `omarchy theme set` writes the colours. A theme cannot ship
+an image for it, so `unlock.png` and `preview-unlock.png` are gone;
+`tools/generate-orrery.sh` now builds only the orrery wallpaper.
 
 ## hyprglass
 
@@ -157,6 +180,12 @@ tick): Hyprland idle CPU 1.1% without the plugin, 3.9% with it; about +0.5 to
 on a pattern that appears in your own command line kills the script, and
 `^foot` misses `/usr/bin/foot`.
 
+**Omarchy 4.6 / Hyprland 0.57:** v0.8.1 no longer compiles (moved headers,
+Lua-only config). The local build is v1.2.0 (`5671438`), whose Lua-native
+API takes the extras block unchanged; checked with `hyprctl hyprglass status`
+(`active`) and `hyprctl hyprglass stats` (layer and window draws under
+`star-wars-glass`, none under `star-wars`). The cost table predates it.
+
 Bar-panel open/close motion was tried and dropped: Hyprland can only move a
 whole full-screen layer (`slide` starts fully off-screen, `popin` scales about
 the screen centre), so a correct drop needs a patch to Omarchy's
@@ -169,8 +198,8 @@ Copy it into `backgrounds/` as it is. Do **not** darken it on your own: the
 user asked for the bar scrim only on the wallpapers they named, and had the
 scrim removed from every other one.
 
-The user toggles the bar's own background off and on (double-click the bar);
-with it off Omarchy picks one text colour from the average of the strip under
+The user cycles the bar's background (double-click the bar); with `none`
+Omarchy picks one text colour from the average of the strip under
 the bar, so bright spots there can swallow the icons. If the user reports that
 for a wallpaper, add it to the `SCRIM` list in `tools/bar-scrim.sh` and run
 the script — it darkens the top (6.6:1 or better against the bar text), marks
@@ -201,14 +230,8 @@ grep -r '{{' ~/.local/state/omarchy/current/theme/ \
 Re-applying advances the wallpaper rotation; this machine pins it back with
 `~/.local/bin/omarchy-bg-pin` (pinned to the `00-sith-...` wallpaper).
 
-Editing `colors.toml` makes both previews stale (`./tools/capture-previews.sh`)
-and `preview-unlock.png` stale (`./tools/generate-orrery.sh
-~/Wallpapers/star-wars-ahsoka-3840x2160-12833.jpg`). `unlock.png` and the
-orrery wallpaper deliberately use DevSviat's ink, not this palette, so they
-match that theme's files byte for byte.
-
-The boot splash is applied separately, only on request:
-
-```bash
-omarchy-plymouth-set-by-theme star-wars   # sudo + mkinitcpio, takes a while
-```
+Editing `colors.toml` makes the previews stale (`./tools/capture-previews.sh`).
+The orrery wallpaper (`./tools/generate-orrery.sh
+~/Wallpapers/star-wars-ahsoka-3840x2160-12833.jpg`) deliberately uses
+DevSviat's ink, not this palette, so it matches that theme's file byte for
+byte.
