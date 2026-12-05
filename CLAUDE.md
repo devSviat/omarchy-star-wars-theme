@@ -179,11 +179,11 @@ tick): Hyprland idle CPU 1.1% without the plugin, 3.9% with it; about +0.5 to
 on a pattern that appears in your own command line kills the script, and
 `^foot` misses `/usr/bin/foot`.
 
-**Omarchy 4.6 / Hyprland 0.57:** the local v0.8.1 build no longer loads and
-no longer compiles (moved headers, Lua-only config). hyprglass v1.1+ targets
-0.57 and its config is Lua-native (table presets, `hyprglass.layer()`); the
-block in extras has not been checked against it. Until then Star Wars Glass
-renders exactly as Star Wars. Upgrading the plugin is the user's call.
+**Omarchy 4.6 / Hyprland 0.57:** v0.8.1 no longer compiles (moved headers,
+Lua-only config). The local build is v1.2.0 (`5671438`), whose Lua-native
+API takes the extras block unchanged; checked with `hyprctl hyprglass status`
+(`active`) and `hyprctl hyprglass stats` (layer and window draws under
+`star-wars-glass`, none under `star-wars`). The cost table predates it.
 
 Bar-panel open/close motion was tried and dropped: Hyprland can only move a
 whole full-screen layer (`slide` starts fully off-screen, `popin` scales about

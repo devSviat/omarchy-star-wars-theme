@@ -316,11 +316,10 @@ bar's glass on every clock tick and pushed idle CPU to 5.3%). What remains is
 about 3% of one core and 0.5–1.5 W — small, but not free. GPU utilisation
 swung too much between runs to quote. Unload it on battery if that matters.
 
-**Omarchy 4.6 (Hyprland 0.57):** hyprglass v0.8.1, the version below, no
-longer builds — Hyprland 0.57 moved the headers it uses and made the config
-Lua-only. hyprglass v1.1 and later target 0.57, but Star Wars Glass has not
-been checked with them yet, so on Omarchy 4.6 it currently looks exactly like
-Star Wars.
+**Omarchy 4.6 (Hyprland 0.57):** hyprglass v0.8.1 no longer builds there —
+Hyprland 0.57 moved the headers it uses and made the config Lua-only. Use
+v1.2.0, below, which targets 0.57.2; the theme's block works with it
+unchanged. The cost table above was measured with v0.8.1.
 
 The plugin must match the running Hyprland and its libraries exactly, and a
 prebuilt release is tied to the exact build it was made on, so build it
@@ -329,8 +328,8 @@ locally. You need `make`, `g++`, `pkg-config` and Hyprland's headers
 takes seconds:
 
 ```bash
-git clone --depth 1 --branch v0.8.1 https://github.com/hyprnux/hyprglass ~/.local/share/hyprglass/src
-git -C ~/.local/share/hyprglass/src rev-parse HEAD   # expect 725383e86a2a79457a81cdbc2ceb33c07363bd8d
+git clone --depth 1 --branch v1.2.0 https://github.com/hyprnux/hyprglass ~/.local/share/hyprglass/src
+git -C ~/.local/share/hyprglass/src rev-parse HEAD   # expect 56714382e7ee6a46826bc8586f6d68b662c60c8a
 make -C ~/.local/share/hyprglass/src
 hyprctl plugin load ~/.local/share/hyprglass/src/hyprglass.so
 hyprctl reload        # so the theme's hyprglass block runs
@@ -338,7 +337,7 @@ hyprctl reload        # so the theme's hyprglass block runs
 
 A compositor plugin runs inside Hyprland with full access to your session,
 so check the commit before building: a tag can be moved, a commit hash
-cannot. The hash above is the v0.8.1 this theme was tested with.
+cannot. The hash above is the v1.2.0 this theme was tested with.
 
 That loads it for the current session only. To load it at every login, add
 this to `~/.config/hypr/autostart.lua`. It loads the plugin, reloads the
