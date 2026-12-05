@@ -69,8 +69,9 @@ wallpaper's blades cross their edges — where hyprglass visibly bends the
 light and plain blur does not. It needs an empty visible workspace
 (`PREVIEW_WORKSPACE`) with Files closed, and puts the original theme back. Commit before
 shooting: Neovim's git signs mark uncommitted lines in the right-hand window.
-Files' sidebar lists every folder in `$HOME`: look at the shots before
-committing them, they are published.
+Files' sidebar lists every folder in `$HOME`, so the script runs it in a
+stand-in home with only the usual folders. Still look at the shots before
+committing them: they are published.
 
 ## Two installs: the gallery clone and `tools/install-themes.sh`
 
