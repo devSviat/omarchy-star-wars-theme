@@ -12,9 +12,8 @@
 # windows, which merged them. The theme's own `background` at 0.7 keeps the
 # hue and sits a step or two deeper — one glass family, the bar still chrome.
 #
-# This only shows when the bar's own transparent mode is off (Omarchy Menu ->
-# Style -> Bar -> Transparency, or `omarchy-bar transparent false`); in that
-# mode the bar draws no background at all and no theme tint can reach it.
+# This shows in full only with `omarchy bar background opaque`: glassy caps the
+# alpha at 0.35, and none draws no background at all.
 background       = "#0d0e15"
 background-alpha = 0.7
 text             = "#dcd6e6"

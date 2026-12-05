@@ -15,7 +15,7 @@
  * sits on the window background), so the values are low: window 0.70 plus
  * view 0.35 composite to about 0.80.
  *
- * GTK reads CSS once at startup — `nautilus -q` before Files repaints.
+ * GTK reads CSS once at startup, so an app repaints only when reopened.
  *
  * Base colours (colors.toml):
  *   background         #0d0e15  rgb(13, 14, 21)
