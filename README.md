@@ -90,7 +90,7 @@ running desktop.
 ## Install
 
 The full theme. Needs Omarchy 4 (Hyprland with the Lua config and the Quickshell bar); Star
-Wars last checked on Omarchy 4.6.0 with Hyprland 0.57.2. Star Wars Glass
+Wars last checked on Omarchy 4.6.2 with Hyprland 0.57.2. Star Wars Glass
 additionally needs the hyprglass plugin, built in step 4 — see the note there
 about Omarchy 4.6.
 
